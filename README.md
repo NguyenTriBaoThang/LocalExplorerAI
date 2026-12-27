@@ -148,6 +148,8 @@ The platform guarantees **hard physical and temporal feasibility** before applyi
 
 ## 🏛️ System Architecture
 
+[![Architecture diagram of nguyentribaothang/localexplorerai](https://gitdiagram.com/nguyentribaothang/localexplorerai/diagram.png)](https://gitdiagram.com/nguyentribaothang/localexplorerai?utm_source=readme&utm_medium=picture)
+
 ```mermaid
 flowchart TB
     subgraph Clients["Frontend Applications"]
@@ -456,6 +458,16 @@ LocalExplorerAI/
 - **[FastAPI Backend (apps/api/README.md)](./apps/api/README.md)** — Backend architecture, services, database migrations, and pytest setup.
 - **[Partner & Admin Portal (apps/portal/README.md)](./apps/portal/README.md)** — Dedicated portal workflow, slot management, and moderation.
 - **[Documentation Site (docs-site/README.md)](./docs-site/README.md)** — Static documentation showcase deployable on GitHub Pages.
+
+---
+
+## 🏆 Our Team
+
+<p align="center">
+  <img src="./assets/images/team-mlai-hackathon-2026.jpg" alt="Local Explorer AI Team - ML AI 2026 Hackathon Consolation Prize" width="85%"/>
+  <br/>
+  <i>Local Explorer AI Team — Giải Khuyến Khích, ML AI 2026 Hackathon</i>
+</p>
 
 ---
 
