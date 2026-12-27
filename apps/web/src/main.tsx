@@ -15,7 +15,7 @@ function JourneyApp() {
   const { user, loading } = useAuth()
   if (loading) return null
   const owner = user?.id ?? 'guest'
-  return <JourneyProvider key={owner} owner={owner}><RouterProvider router={router} future={{ v7_startTransition: true }} /></JourneyProvider>
+  return <JourneyProvider key={owner} owner={owner}><RouterProvider router={router} /></JourneyProvider>
 }
 
 if ('serviceWorker' in navigator) {
