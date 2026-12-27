@@ -97,7 +97,9 @@ def test_expired_access_token_is_refreshed_transparently(client, db_session):
     first = login(client, user)
     old_refresh = cookie_value(first, "le_rt")
     expired, _ = token_service().issue_access(user_id=user.id, session_id="s", role=user.role, provider_id=None, token_version=0, ttl_seconds=-300)
-    client.cookies.set("le_at", expired)
+    client.cookies.clear()
+    client.cookies.set("le_at", expired, path="/")
+    client.cookies.set("le_rt", old_refresh, path="/api")
 
     me = client.get("/api/auth/me")
     assert me.status_code == 200
@@ -109,9 +111,11 @@ def test_expired_access_token_is_refreshed_transparently(client, db_session):
 
 def test_access_token_close_to_expiry_is_renewed_proactively(client, db_session):
     user = make_user(db_session)
-    login(client, user)
+    old_refresh = cookie_value(login(client, user), "le_rt")
     short, _ = token_service().issue_access(user_id=user.id, session_id="s", role=user.role, provider_id=None, token_version=0, ttl_seconds=60)
-    client.cookies.set("le_at", short)
+    client.cookies.clear()
+    client.cookies.set("le_at", short, path="/")
+    client.cookies.set("le_rt", old_refresh, path="/api")
     assert cookie_value(client.get("/api/auth/me"), "le_at") not in (None, short)
 
 
